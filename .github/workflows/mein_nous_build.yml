@@ -1,35 +1,33 @@
 name: Mein Nous A1T Build
-
 on:
+  workflow_dispatch:
   push:
-    paths:
-      - '.guthub/workflows/mein_nous_build.yml'
-      - 'tasmota/user_config_override.h'
-      
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Code laden 
+    - name: Code laden 
       uses: actions/checkout@v4
       
-      - name: Python einrichten 
+    - name: Python einrichten 
       uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
+      with:
+        python-version: '3.11'
           
-      - name: PlatformIO installieren
-        run: pip install platformio
+    - name: PlatformIO installieren
+      run: pip install platformio
 
-      - name: Tasmota kompilieren
-        run: pio run e- tasmota
+    - name: Tasmota kompilieren
+      run: pio run e- tasmota
 
-      - name: Fertige Firmware bereitstellen
-        uses: actions/upload-artifact@v4
-        with:
-          name: nous-a1t-tasmota
-          path: |
-           .pio/build/tasmota/firmware.bin
-           .pio/build/tasmota/firmaware.bin.gz
+    - name: Fertige Firmware bereitstellen
+      uses: actions/upload-artifact@v4
+      with:
+        name: nous-a1t-tasmota
+        path: |
+          .pio/build/tasmota/firmware.bin
+          .pio/build/tasmota/firmaware.bin.gz
+
+           in.gz
           
     
