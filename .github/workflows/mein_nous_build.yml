@@ -18,7 +18,7 @@ jobs:
       run: pip install platformio
 
     - name: Tasmota kompilieren
-      run: pio run e- tasmota
+      run: pio run -e tasmota
 
     - name: Fertige Firmware bereitstellen
       uses: actions/upload-artifact@v4
