@@ -1,7 +1,11 @@
 name: Mein Nous A1T Build
-on:
-  workflow_dispatch:
 
+on:
+  push:
+    paths:
+      - '.guthub/workflows/mein_nous_build.yml'
+      - 'tasmota/user_config_override.h'
+      
 jobs:
   build:
     runs-on: ubuntu-latest
